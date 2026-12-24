@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint."
+title: "Lean verification for An Order-Optimal Linear Dimension Threshold for Interlacing of Prism-Slice Ehrhart Numerators"
+type: software
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+    email: blackwhitez246@gmail.com
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+version: 1.0.0
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25594092"
+repository-code: "https://github.com/AlexZander-666/prism-slice-interlacing"
+preferred-citation:
+  type: article
+  title: "An Order-Optimal Linear Dimension Threshold for Interlacing of Prism-Slice Ehrhart Numerators"
+  year: 2026
+  doi: "10.5281/zenodo.25594092"
+  authors:
+    - family-names: Zuo
+      given-names: Bowen
+    - family-names: Luo
+      given-names: Xiaojuan

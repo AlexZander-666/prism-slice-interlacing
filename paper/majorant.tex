@@ -1,0 +1,161 @@
+\section{A finite signed sum and its change under a split}\label{sec:major}
+For the large-level proof we now assume $x\ge10^{64}$ and $k\ge10^{16}$.
+The factor $(1+p)^n$ in \eqref{eq:unmarked} can be arbitrarily large
+if $x$ grows slowly compared with $\log k$. The same difficulty occurs
+in the coefficients at the two ends. We use one finite estimate for
+both problems. The size of a single signed sum may be very small.
+We bound its logarithm and the relative change from one marked split.
+
+\subsection{Statement}
+In this section suppose $k\ge x^{10}$ and choose
+\begin{equation}\label{eq:stock}
+ k/x^2\le R\le k,\qquad H=\floor{R/100},\quad
+ p=x^{-500},\quad M=k/x^{400},\quad \sigma=10^{-36}.
+\end{equation}
+Let $I$ be a list of at most $n+1$ positive integer capacities.
+Equal capacities represent different coordinates. Put $a(c)=(c,1)$
+for $c\ge1$, $a(0)=0$, and $a_S=\sum_{i\in S}a(c_i)=(s,h)$.
+Use the maximum norm on $\CC^2$. Let $f$ be holomorphic on $\|z\|<R$
+with $f(0)=0$ and assume
+\begin{equation}\label{eq:jump}
+ \abs{\exp(f(z+e)-f(z))}\le p
+ \quad(\|z\|+1<R,\quad e=(1,0)\ \text{or}\ (1,1)).
+\end{equation}
+Define the truncated sum
+\[
+ \mathcal C_I(f)=\sum_{S\subseteq I,\ s(S)\le H}(-1)^{|S|}\exp(f(a_S)).
+\]
+The radius and cutoff are identical in the two rows.
+
+\begin{prop}[Uniform change of a signed sum]\label{prop:amp}
+There is a logarithm of $\mathcal C_I(f)$, holomorphic in analytic
+parameters satisfying the assumptions, with
+\begin{equation}\label{eq:amp}
+  |\log\mathcal C_I(f)|\le k/x^{300},\qquad
+  |\mathcal C_I(f)|\ge \ee^{-H/4}.
+\end{equation}
+The sum is positive for data real at all retained labels.
+Suppose $f_b$ satisfies the assumptions for $|b|\le R$, with analytic
+dependence on $b$ there. If $|I|=n$ and $I'$ is obtained by one unit split of $I$, then
+\begin{equation}\label{eq:ampratio}
+            \abs{\mathcal C_{I'}(f_1)/\mathcal C_I(f_0)-1}\le x^{-250}.
+\end{equation}
+\end{prop}
+
+\hd{Numerical room}
+All lists used below, including those after a deletion, satisfy
+\[
+ 32|I|p\le M\le\sigma R,\qquad
+ R/200\le H\le R/100,\quad H\ge10^{12}\log k,\quad 12M\le H.
+\]
+Indeed $|I|\le2xk$, $R\ge k/x^2\ge x^3\sqrt k$ and $\log k\le\sqrt k$.
+In particular $\exp(-H/100)\le k^{-1000}$.
+
+\subsection{An Euler derivative avoids a loss of order}
+Record total capacity by a formal variable $t$. At $z$ put
+\[
+ \mathcal Z_I(z;t)=\sum_{S\subseteq I}(-1)^{|S|}t^{s(S)}
+                        \ee^{f(z+a_S)},\qquad
+ S_I=t\,\partial_t\mathcal Z_I/\mathcal Z_I .
+\]
+Only terms of degree $j$ with $\|z\|+j<R$ are used. At order $j$ we omit all subsets of capacity greater than $j$ before evaluating $f$. The constant coefficient
+$\ee^{f(z)}$ is nonzero. For $i\in I$ write $B=I\setminus\{i\}$, $c=c_i$,
+and introduce formal quotients
+\[
+ Q_i=\frac{\mathcal Z_B(z+a(c);t)}{\mathcal Z_B(z;t)},\qquad
+ P_i=\frac{Q_i}{1-t^cQ_i}.
+\]
+Separating the subsets containing $i$ gives
+$\mathcal Z_I=\mathcal Z_B(1-t^cQ_i)$. Distributing the weight $s(S)$
+over the chosen labels gives the exact identity
+\begin{equation}\label{eq:euler}
+                    S_I=-\sum_{i\in I} c_i t^{c_i}P_i .
+\end{equation}
+
+Put $b_j=(j+1)^{-2}$. The convolution bound
+$\sum_{a=0}^j b_a b_{j-a}\le16b_j$ follows by splitting at $j/2$
+and using $\sum_{a\ge0} b_a\le2$. We claim that for
+$\|z\|+2j+dR\le R,\ d>0$,
+\begin{equation}\label{eq:spun}
+     |[t^j]S_I(z;t)|(4d)^j\le 32|I|p\,d\, b_j .
+\end{equation}
+Proceed by induction on $j$, simultaneously for all sublists. The
+constant is zero. Fix $c\le j$ and write $u_*=4d$. A jump by $a(c)$
+is the sum of a $(1,1)$ step and $c-1$ steps $(1,0)$. Along any of
+these unit steps, for $1\le l\le j-c$, one has
+\begin{equation}\label{eq:shift}
+   \abs{[t^l]\big(S_B(z'+e;t)-S_B(z';t)\big)}u_*^l
+                    \le4l\sigma b_l .
+\end{equation}
+Here $z'$ is the starting point of the step. At every point on its segment,
+use Cauchy's derivative estimate on a complex line of radius $Rd/(2l)$
+in direction $e$. The spare radius condition for order $l$ holds with
+$d'=d(1-1/(2l))$, since at most $c$ unit steps have been used and
+$l+c\le j$. As $(d/d')^l\le2$, the induction bound
+$32|B|p\le\sigma R$ gives \eqref{eq:shift}.
+
+For the quotient $Q=\mathcal Z_B(z'+e;t)/\mathcal Z_B(z';t)$,
+$tQ'=Q\,\Delta S_B$. Its constant term has modulus at most $p$.
+Comparing coefficients in increasing order through $j-c$, using
+\eqref{eq:shift} and the convolution bound, yields
+$|[t^l]Q|u_*^l\le p b_l$ since the factor $l$ on the left cancels the
+derivative loss and $64\sigma\le1$. The $c$ quotients multiply to
+$Q_i$, so its bound is $(16p)^c b_l/16$.
+For $P_i=Q_i+t^c Q_iP_i$, induct again in $l$. Shifting by $t^c$
+costs at most $u_*^c(c+1)^2\le16^c d^c$ because $b_{l-c}\le(c+1)^2 b_l$.
+The convolution term has relative factor at most $(256p)^c\le1/2$,
+so the bound for $P_i$ is at most twice that for $Q_i$.
+In \eqref{eq:euler} the cost of this label is now at most
+$c(256p)^c d\, b_j/8\le32p d\,b_j$.
+Labels with $c>j$ cost zero. This proves \eqref{eq:spun}.
+\refs{\id{spin_zed}, \id{spun_delta}, \id{Profile.pick_major},
+\id{Profile.spun}, \id{Profile.sharp}.}
+
+\subsection{From formal coefficients to an actual logarithm}
+Set $F=\mathcal Z_I(0;t)$, $Y=F'/F$ as formal series, and use
+$[A]_m=\sum_{j\le m}A_jt^j$, $\|A\|_m=\sum_{j\le m}|A_j|2^j$.
+By \eqref{eq:spun} with $d=3/4$, $|Y_j|3^{j+1}\le M$ for $j<H$.
+Thus $\|Y\|_{H-1}\le M$. By \eqref{eq:jump},
+$\|F\|_H\le(1+2p)^{|I|}\le\ee^M$.
+For $m\ge l$ and $|t|\le1$, the terms of degree greater than $l$
+in the product of the two truncated polynomials give
+\begin{equation}\label{eq:rectangle}
+ |[AB]_l(t)-[A]_m(t)[B]_l(t)|
+ \le2^{-(l+1)}\|A\|_m\|B\|_l .
+\end{equation}
+Let $U(t)=\sum_{j<H}Y_jt^{j+1}/(j+1)$. We have $|U(t)|\le M$ and
+\[
+ ([F]_H\ee^{-U})'=([FY]_{H-1}-[F]_H[Y]_{H-1})\ee^{-U}.
+\]
+Apply \eqref{eq:rectangle} and integrate along $[0,1]$ to get
+\[
+ |\mathcal C_I(f)\ee^{-U(1)}-1|\le 2^{-H}M\ee^{2M}\le \ee^{-H/4}.
+\]
+Consequently $|\mathcal C_I(f)|\ge\ee^{-M}/2\ge\ee^{-H/4}$. Use $U(1)$
+plus the principal logarithm of the last near-one factor. This branch is
+holomorphic with modulus at most $M+2\exp(-H/4)\le k/x^{300}$.
+For real grid data the exponential coefficients, $U(1)$, and the near-one
+factor are real, the last one positive. This proves \eqref{eq:amp}.
+
+\begin{proof}[Proof of the ratio assertion]
+For a deletion of a label of capacity $c\le H$, take $j=H,\ d=3/4$ in
+the bound on $P_i$. Then
+\[
+ \|t^cP_i\|_H\le
+ 2^c \sum_{l=0}^{H-c}(2/3)^l\,2(16p)^c/16\le12p.
+\]
+Apply \eqref{eq:rectangle} to $\mathcal Z_B-F=Ft^cP_i$ at $z=0$.
+Dividing by $[F]_H(1)$ bounds the relative change by
+$12p(1+2\ee^{2M}2^{-H})\le24p$. If $c>H$ the change is zero.
+Insertion costs at most $48p$ by inversion. One deletion and two insertions
+therefore cost at most $216p$ by multiplying the ratios.
+For a fixed list, change the analytic parameter from $0$ to $1$.
+A Cauchy estimate on circles of radius $R/2$ along this segment bounds the
+change in the logarithm by
+$\rho=(M+2\exp(-H/4))/(R/2)\le x^{-290}$.
+Combining the changes gives $432p+2\rho\le x^{-250}$, proving
+\eqref{eq:ampratio}.
+\end{proof}
+\refs{\id{Profile.log_bound}, \id{Profile.remove}, \id{Parametric.split},
+\id{Scale.log_amp}, \id{Scale.ratio}, \id{Profile.positive}.}
+

@@ -1,0 +1,125 @@
+\section{The remaining central interval}\label{sec:narrow}
+By Proposition~\ref{prop:direct} it remains to assume
+\[
+ k\ge10^{16},\quad x\ge10^{64},\quad k^2(1-v)^2\le9nv,\quad
+ v>1/2,\quad x<10^8\log k.
+\]
+Since $10^{24}\log x\le x$, we have $k\ge x^{10}$. It follows that
+$1-v\le3\sqrt{x/k}\le10^{-24}$ and $|\log u|\le2(1-v)$.
+In particular $D_0\ge10^{12}$ by
+$|1-u\ee^{\ii\theta}|\le |1-u|+u\theta$.
+Use $R=k/10^4$, $H=\floor{k/10^6}$ and $L=\floor{k/10^5}$.
+
+\subsection{Two truncations of the same finite filter}
+In \eqref{eq:filter} retain subsets with $s\le H$ and, for each such
+subset, the $L$ rays nearest the positive axis on either side.
+More precisely, $l=k-s\ge k/2$, the indices for angles $(2i+1)\pi/l$
+are $i=p_1$ and $i=l-1-p_1$ for $0\le p_1<L$. These ranges are disjoint.
+All remaining indices form $[L,l-L)$, with the real ray counted once
+if $l$ is odd.
+
+For the retained terms let
+\[
+ b_0=-\log u,\qquad b=b_0\mp\ii\ell\theta,\qquad
+ \ell=2p_1+1,\qquad |b|\le1/2000,\qquad r=(1-s/k)^{-1}.
+\]
+Thus $z=\exp(-rb)$. Write
+$Z(b)=(1-\ee^{-b})^{-1}$ and
+$g(b)=\log((1-\ee^{-b})/b)$ with $g(0)=0$.
+For a complex variable $\nu$ and complex labels $(s,h)$ define
+\[
+ J_b(s)=-\log(1-s/k)+g(rb)-g(b),\qquad
+ f_\nu(s,h)=-\log(1-s/k)-rbh-(n+\nu)J_b(s).
+\]
+Here $f_0$ is the single-row exponent of~\cite[eq.~(19)]{single}
+with labels $(s,h)$ in place of $(z,y)$. For $N=n$ or $n+1$ the identity
+\begin{equation}\label{eq:atom}
+ \frac{z^h(1-z)^{-N}}{l}=\frac{Z(b)^N}{k}\exp(f_{N-n}(s,h))
+\end{equation}
+follows by cancelling $b$ in the two factors $1-\ee^{-b},1-\ee^{-rb}$.
+The actual rays have $b\ne0$. At $b_0=0$ only the correction is evaluated.
+Let $C(b)$ denote $\mathcal C_{\cc}(f_0)$ and $C'(b)$ denote
+$\mathcal C_{\cc'}(f_1)$, where the prime indicates the child.
+
+\hd{Checking the hypotheses}
+For $|b|\le10^{-3}$ and $\|(s,h)\|<R$ we have $|r|\le2$ and
+$|r-1|\le2\cdot10^{-4}$. On $|w|\le1/100$ the integral
+$(1-\ee^{-w})/w=\int_0^1\ee^{-tw}\dd t$ differs from one by at most
+$\ee^{1/100}-1$, and its derivative has modulus at most $\ee^{1/100}/2$.
+The logarithm is analytic there with $|g'|\le10$. Hence
+\[
+ |kJ_b'(s)-1|
+ \le |r-1|+ |b|\,|r|^2\sup|g'|<1/10.
+\]
+Along a unit step the negative real contribution from $-nJ_b$ is at most
+$-0.9x$. The change from $-\nu J_b$ has modulus below one for $|\nu|\le R$.
+The changes in $rbh$ and $-\log(1-s/k)$ are bounded by one and two,
+respectively, since $|\partial_s r|\le4/k$.
+Thus the real increment of $f_\nu$ is at most $-x/2$, proving
+\eqref{eq:jump}. Proposition~\ref{prop:amp} applies. In particular the
+base values $E=C(b_0)$ and $E'=C'(b_0)$ are positive and at least
+$\exp(-H/4)$.
+
+\subsection{Error from omitted terms}
+We bound the sum for a row of length $N$ in units of $D_0^N$.
+If $s\le H$ and a ray is omitted, its angle folded to $[0,\pi]$ is
+$\gamma\ge10^{-5}$. The radius $w=u^{k/l}$ lies in $[1/4,4]$, so
+\[
+ |1-w\ee^{\ii\gamma}|^2=(1-w)^2+4w\sin^2(\gamma/2)
+                    \ge(\gamma/\pi)^2 .
+\]
+The inverse denominator is bounded by $10^6$, and $w^h\le4^N$.
+The normalized absolute contribution to the average is therefore
+at most $(4\cdot10^6/10^{12})^N\le\ee^{-N}$, even if every term in
+the average were omitted. This estimate uses only the angle.
+
+If $s>H$, a nonzero summand has $s<k$ and \eqref{eq:discount} bounds
+the normalized average by $\exp(-xs/800)\le p^s$ with $p=x^{-500}$.
+The exponent here is the full sum of the selected capacities.
+Both bounds are at most $\ee^{-H}(\ee p)^s$ since for $s\le H$ we have
+$H+500s\log x\le k(1+500\log x)\le n$.
+Thus the total normalized error is at most
+$\ee^{-H}(1+\ee p)^N\le \ee^{-3H/4}$.
+After division by $E$ or $E'$ this is at most $k^{-1000}$.
+The estimate controls each actual omitted term once.
+\refs{\id{core_family}, \id{Thin.keep_sum}, \id{Thin.row_split},
+\id{Thin.accurate}.}
+
+\subsection{Comparing the retained terms}
+Applying \eqref{eq:amp}--\eqref{eq:ampratio} on $|b|\le10^{-3}$
+bounds $\log C$ and $C'/C-1$ by $k/x^{300}$ and $x^{-250}$.
+Cauchy's estimate gives Lipschitz constants $k/x^{200}$ and $x^{-200}$
+on the disk of radius $1/2000$. At either retained ray put
+$\mathcal P=C(b)/E$ and $\mathcal Q=C'(b)/E'$.
+Since $|b-b_0|\le 4\ell/k$ we obtain
+\begin{equation}\label{eq:transport}
+ |\mathcal P|\le\ee^{\ell/10^6},\quad
+ |\mathcal Q-\mathcal P|\le|\mathcal P|\frac{\ell}{10^5 k},\quad
+ |\mathcal P-1|\le10^{-4}\quad\text{if }\ell=1 .
+\end{equation}
+For the second bound, take the change in $C'/C$ from $b_0$ to $b$
+and divide by its value at $b_0$, of modulus at least $1/2$.
+
+On the positive-angle side $Z(b)=W_\ell$ from Lemma~\ref{lem:ray}.
+The other side is the complex conjugate. In $G/E'-AF/E$ the factor
+multiplying $W_\ell^n/k$ is exactly
+\begin{equation}\label{eq:pair}
+   \mathcal Q W_\ell-A\mathcal P
+    =\mathcal P(W_\ell-A)+(\mathcal Q-\mathcal P)W_\ell .
+\end{equation}
+We have $|W_\ell-A|\le\ell B$ also at $\ell=1$ and
+$|W_\ell|\le D_0\le2kB$ by $u\ge1/2$.
+For $\ell>1$ the modulus in \eqref{eq:pair} is at most
+$1.1\,\ell\exp(\ell/10^6)B$.
+For $\ell=1$, subtract the main factor $W_\ell-A$ and the error is
+at most $B/1000$. The parent factor alone satisfies the corresponding
+bounds with $B$ replaced by one. After adding the two sides, the
+nonprincipal rays cost at most $11/50$ by Lemma~\ref{lem:ray},
+and the principal errors at most $1/500$, in units of $BD_0^n/k$
+and $D_0^n/k$ respectively. In the same units the discarded terms
+cost at most $4k^2 k^{-1000}$, using $|A|\le D_0\le2kB$.
+Dividing by two gives both errors strictly below $1/4$.
+With $M=2E D_0^n/k,\ \alpha=A E'/E,\ \beta=B E'/E$, this proves
+\eqref{eq:couple} on the last interval, including $u=1$.
+\refs{\id{Transport.pair}, \id{Thin.retained}, \id{coupling_of_band}, \id{slow_full}.}
+

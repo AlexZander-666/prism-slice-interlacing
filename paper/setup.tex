@@ -1,0 +1,136 @@
+\section{Reduction to signs at the same root}\label{sec:setup}
+Write $x=n/k$ and assume $n\ge2k$ throughout. The constant point
+$z_i=k/n$ is strictly inside all box constraints. For any vector $h$ of
+sum zero, adding $k h/[n(1+\sum_i|h_i|)]$ stays in the slice.
+Thus the direction space is exactly the kernel of the coordinate sum and
+the affine dimension is $n-1$. At a vertex at most one coordinate is away
+from a bound, so every vertex is integral. The relative interior is obtained
+by making every box inequality strict. For $m>0$ division by $m$ shows that
+the lattice points in the dilation are precisely the integer vectors with
+$0\le z_i\le mc_i$ and $\sum z_i=mk$. At $m=0$ both descriptions give
+the origin.
+
+\subsection{Exact normalization}
+For a subset $S$ of the labelled coordinates write
+$s=s(S)=\sum_{i\in S}c_i$ and $h=|S|$. Inclusion and exclusion give
+\begin{align}
+ L_m&=\sum_{S:s<k}(-1)^h
+       \binom{(k-s)m+n-1-h}{n-1} &&(m\ge0),\label{eq:closed}\\
+ L_m^\circ&=\sum_{S:s<k}(-1)^h
+       \binom{(k-s)m+h-1}{n-1} &&(m\ge1).\label{eq:open}
+\end{align}
+Here $L_m^\circ$ counts relative interior lattice points of the dilation. For the second formula subtract one per coordinate, then exclude upper
+violations at $mc_i-1$. If $s\ge k$ the remaining interior total
+$(k-s)m+h-n$ is negative, including $h=n$ since $\sum c_i>k$.
+The ordinary remaining total is $(k-s)m-h$. For retained subsets $h\le s<k$,
+and the displayed top entries are nonnegative. Thus the falling-factorial
+polynomial convention reproduces the zero counts as well.
+
+Let $L(m)$ be the polynomial in \eqref{eq:closed}. Then
+$L_m^\circ=(-1)^{n-1}L(-m)$. Applying this to the basis
+$\binom m r$ for $0\le r<n$, with series $t^r/(1-t)^{r+1}$ and reflected
+series $(-1)^{n-1+r}t/(1-t)^{r+1}$, gives
+\begin{equation}\label{eq:recip}
+ \deg P<n,\qquad
+ \sum_{m\ge1} L_m^\circ t^m=\frac{t^n P(1/t)}{(1-t)^n}.
+\end{equation}
+The first interior dilation is $m_0=\ceil x$ because $mk\ge n$ is necessary and $n\le m_0 k\le n(m_0-1)$ gives a solution even in the common
+interval $[1,m_0-1]$. The sum of integer intervals has no gaps.
+The same argument with $n+1$ gives
+\[
+ P(0)=Q(0)=1,\quad \deg P=D,\quad
+ \deg Q=n+1-\ceil{(n+1)/k}=D+\ind_{k\nmid n}.
+\]
+Both leading coefficients are positive by \eqref{eq:recip}. In this
+range $D>0$.
+
+\begin{lem}[Exhaustion]\label{lem:exhaust}
+Suppose $0=p_0>p_1>\cdots>p_D$ with $P(p_j)=0$ and $(-1)^jQ(p_j)>0$
+for $1\le j\le D$. Then the conclusion about both root multisets holds.
+\end{lem}
+\begin{proof}
+Every $(p_j,p_{j-1})$ contains a child root. In the extra-degree case the
+leading term forces one more to the left of $p_D$. This attains both
+degrees, so every root is simple and none is shared.
+\end{proof}
+In particular it is enough to produce $D$ disjoint open intervals, a parent
+sign change across each, and the indicated child sign at every parent zero
+inside. We need no advance information on the number of roots per interval.
+\refs{\id{closed_points}, \id{ehrhart_extension}, \id{normalized},
+\id{signList_of_cells}, \id{marked_interlaces}.}
+
+\subsection{Indexing both ends with the parent}
+Put $\ve=0$ at the end adjacent to zero, $\ve=1$ at the reciprocal end.
+For all endpoint arguments set
+\[
+ m_0=\ceil{\ve x},\quad \tau=m_0-\ve x,\quad
+ m=m_0+j,\quad a=j+\tau,\quad \mu=a/x,\quad T=ka=n\mu\quad (j\ge0).
+\]
+Write $A_j,B_j$ for the parent and child counts at this same $m$, ordinary or interior
+as prescribed. After subtracting $\ve$ per coordinate, parent points have
+total $T$ and coordinates $0\le y_i<b_i=mc_i+1-2\ve$.
+The child total is $T-\ve$ and its bounds use the split capacities.
+All $A_j$ are positive. For the ordinary end this follows from $k\le n$,
+and for the reciprocal end use the common interval as above.
+With $R_j=B_j/A_j$, a parent point with marked shifted coordinate $y$
+has precisely
+\begin{equation}\label{eq:weight}
+ w(y)=1-\ve+\min(y,m-\ve,b_i-1-y)
+\end{equation}
+lifts to the child. Indeed the coordinate given to the new unit lies in
+$[\ve,m-\ve]\cap[y+2\ve-(d-1)m,y]$. Thus $R_j$ is the parent mean of $w$.
+If $T=0$, $A_0=1$ and $B_0=1-\ve$. In particular the child interior
+series can start one term later. Its extra factor of $t$ is never counted
+as a finite negative root.
+
+Let $\mathcal A(t)=\sum_{j\ge0}A_jt^j$ and
+$\mathcal B(t)=\sum_{j\ge0}B_jt^j$. At $0<s<1$, the signs of these
+two functions at $-s$ are the signs of $P(-s),Q(-s)$ for $\ve=0$.
+For $\ve=1$, \eqref{eq:recip} gives the signs of
+$(-1)^D P(-1/s),(-1)^{D+1} Q(-1/s)$, respectively. A local zero
+of index $j$ from the reciprocal end thus has global index $D+1-j$.
+If $(-1)^j\mathcal B(-s)>0$ there, then $(-1)^{D+1-j}Q(-1/s)>0$, as required.
+\refs{\id{card_parts}, \id{count_split}, \id{edge_value}, \id{marked_right_sign}.}
+
+\subsection{The middle comparison}
+Use $t=-u^k$ with $u>0$, $v=\min(u,1/u)$, $\theta=\pi/k$, and set
+\[
+ F=\frac{P(t)}{(1-t)^n},\quad G=\frac{Q(t)}{(1-t)^{n+1}},\quad
+ Z=(1-u\ee^{\ii\theta})^{-1}=A+\ii B,\quad D_0=|Z|,\quad \phi=\arg Z .
+\]
+Here $B=u\sin\theta\,D_0^2>0$. The function $\phi$ increases from $0$
+to $\pi-\theta$ with derivative $\sin\theta\,D_0^2$.
+The identities $\sin\phi=u\sin(\phi+\theta)$ and
+$\phi(1/u)=\pi-\theta-\phi(u)$ follow by taking arguments or by the sine
+rule. In particular
+\begin{equation}\label{eq:reflectphase}
+ n\phi(u)+n\phi(1/u)=(D+\ceil x-x)\pi.
+\end{equation}
+
+\begin{lem}[Joint sign test]\label{lem:join}
+Suppose that for each point in the middle interval there exist real
+$\alpha$ and positive $\beta,M$, allowed to depend on that point, such that
+\begin{equation}\label{eq:couple}
+ \abs{F/M-\cos(n\phi)}<4/5,\qquad
+ \abs{(G-\alpha F)/(\beta M)+\sin(n\phi)}<1/4 .
+\end{equation}
+If the two end values of $n\phi$ are within $1/2$ of $j_0\pi,j_1\pi$,
+respectively, $j_0<j_1$, then the middle supplies the parent roots with
+indices $j_0+1,\ldots,j_1$ and the signs in Lemma~\ref{lem:exhaust},
+provided the end intervals supply the other indices.
+\end{lem}
+\begin{proof}
+Use the given two ends and the intermediate exact multiples of $\pi$.
+At each sample the cosine has alternating sign and magnitude at least
+$1-(1/2)^2/2=7/8$. Thus the parent signs alternate. At a parent zero in
+gap $j$, $|\cos(n\phi)|<4/5$ excludes an angular distance at most $1/2$
+from either adjacent multiple. Hence $(j-1)\pi<n\phi<j\pi$ and
+$|\sin(n\phi)|>3/5$. The second inequality gives $\sgn Q(t)=(-1)^j$.
+\end{proof}
+
+We will take $\alpha=A,\ \beta=B,\ M=2D_0^n/k$ when the uncorrected
+terms suffice. In one region we rescale the two rows separately by
+positive factors $E,E'$ before applying this choice. Equivalently,
+multiply $M$ by $E$ and $\alpha,\beta$ by $E'/E$.
+\refs{\id{phase_at_root}, \id{phase_gap}, \id{CentralControl.grid}.}
+

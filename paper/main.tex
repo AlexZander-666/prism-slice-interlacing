@@ -1,0 +1,104 @@
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=158mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{162D41}
+\definecolor{sea}{HTML}{005C61}
+\definecolor{muted}{HTML}{435760}
+\hypersetup{
+ pdftitle={An Order-Optimal Linear Dimension Threshold for Interlacing of Prism-Slice Ehrhart Numerators},
+ pdfauthor={Bowen Zuo and Xiaojuan Luo},
+ pdfsubject={Strict interlacing of prism-slice Ehrhart numerators under unit splits, v1.0.0, 2026-12-24},
+ pdfkeywords={Ehrhart theory, prism slices, interlacing, real-rootedness, unit splits}}
+\input{glyphtounicode}
+% Large delimiters and operators in Computer Modern.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{muted} Interlacing of prism-slice Ehrhart numerators}
+\fancyhead[R]{\small\color{muted} B. Zuo and X. Luo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength\parindent{1.15em}
+\setlength\parskip{2.2pt plus 0.4pt minus 0.2pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{mainthm}{Uniform split theorem}
+\newtheorem*{cor*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Resi}{\operatorname{Res}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\nm}[1]{\left\|#1\right\|}
+\newcommand{\id}[1]{{\normalfont\ttfamily\footnotesize\detokenize{#1}}}
+\newcommand{\refs}[1]{\par\smallskip\noindent{\color{muted}\footnotesize\sffamily\raggedright Lean\enspace #1\par}}
+\newcommand{\hd}[1]{\par\smallskip\noindent{\bfseries\color{ink} #1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{17.28}{22}\selectfont\bfseries
+ An Order-Optimal Linear Dimension Threshold\\
+ for Interlacing of Prism-Slice Ehrhart Numerators\par}
+\vspace{10pt}
+{\large Bowen Zuo\qquad Xiaojuan Luo$^{*}$\par}
+\smallskip
+East China University of Science and Technology\\[3pt]
+{\small\href{mailto:blackwhitez246@gmail.com}{\texttt{blackwhitez246@gmail.com}}
+\qquad $^{*}$\href{mailto:luoxj@ecust.edu.cn}{\texttt{luoxj@ecust.edu.cn}} (corresponding author)}\\[7pt]
+{\small v1.0.0\quad $\cdot$\quad 2026-12-24}
+\end{center}
+\input{intro}
+\input{setup}
+\input{central}
+\input{fixed}
+\input{majorant}
+\input{endpoints}
+\input{narrow}
+\input{assembly}
+\input{bibliography}
+\end{document}

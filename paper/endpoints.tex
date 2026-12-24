@@ -1,0 +1,266 @@
+\section{Two growing blocks of roots}\label{sec:ends}
+Here $k\ge10^{16}$ and $x\ge10^{64}$. Use the notation
+$(\ve,\tau,A_j,B_j,R_j,a,\mu,T)$ of Section~\ref{sec:setup}
+at each end. To specify an index write $a_j=j+\tau$.
+Choose
+\begin{equation}\label{eq:seam}
+ \lambda(a)=\frac{a(1+a/x)}k,\quad
+ J=\max\{j\ge0:\lambda(a_j)\le1/8\},\qquad
+ v_*=\frac{a_J}{x+a_J}.
+\end{equation}
+Use $J_0,J_1$ and $v_0,v_1$ to distinguish the ends. We have
+$10^6\le J\le k/8$ and $1/9\le\lambda(a_J)\le1/8$.
+Indeed the test holds for $j=10^6$, and for $a\le k/8$
+the step $(1+(2a+1)/x)/k$ in $\lambda$ is less than $10^{-8}$.
+The continuous equation $a+a^2/x=k/8$ shows that each $J$ has order
+$\min(k,\sqrt n)$. We will use $v_*^k$ both as the last radius for
+coefficient comparisons and as the boundary of the middle interval.
+
+\subsection{Small totals and the marked coordinate}
+Let $U_N(T)=\binom{N+T-1}T$ for $T\ge0$, and zero for $T<0$. Put
+\[
+ g(a)=\log U_n(ka),\qquad
+ r(a)=U_{n+1}(T-\ve)/U_n(T)=1-\ve+a/x,\qquad B_*=x^{1/4}.
+\]
+In these formulas $a$ is on the appropriate discrete grid.
+For $0\le a\le2B_*$,
+\begin{equation}\label{eq:small}
+ 0\le g(a)-\log A_j\le 4T^2/n,\qquad |R_j-r(a)|\le4\mu^2 .
+\end{equation}
+For $T=0$ both errors vanish. Otherwise every coordinate allows zero
+and one, and the marked one also allows two. The first bound follows
+from \eqref{eq:sandwich} by taking logs in
+$\binom nT/U_n(T)=\prod_{l<T}(n-l)/(n+l)$, since $\mu\le2x^{-3/4}$.
+
+For the second bound, keep all coordinate intervals fixed and vary only
+the total $t$. Write $C_t$ for the parent count and $E_t$ for its weighted
+count with weight $f(y)=w(y)-(1-\ve)$ on the marked coordinate. Negative
+subscripts have value zero. For $t\ge1$,
+\begin{align}
+ (n-t+1)C_{t-1}&\le t C_t\le(n+t-1)C_{t-1},\label{eq:firstmom}\\
+ C_{t-1}-C_{t-2}&\le E_t\le C_{t-1}+E_{t-1}.\label{eq:markmom}
+\end{align}
+For $P_b=1+\cdots+z^b,\ b\ge1$ and $\mathcal D=z\,d/dz$, the
+coefficientwise inequalities $(1+z)\mathcal DP_b\ge zP_b$ and
+$(1-z)\mathcal DP_b\le zP_b$ follow by inspection, including degree $b+1$.
+Use the product rule for \eqref{eq:firstmom}.
+For the lower bound in \eqref{eq:markmom} count points with marked
+value one. Among points of total $t-1$, those with positive marked value
+inject into total $t-2$. For the upper bound use $f(0)=0$ and
+$f(y)\le1+f(y-1)$.
+
+For $0\le4t\le n$ these imply
+\[
+ t(n-3t)C_t\le n^2E_t,\qquad (n-2t)E_t\le tC_t .
+\]
+Indeed $nC_{t-2}\le2tC_{t-1}$ and
+$n(n-2t)\ge(n-3t)(n+t-1)$ give the first for $t>0$.
+Induction from zero gives the second since
+$(n-2t)E_t\le(n-2t+t-1)C_{t-1}\le tC_t$.
+Thus $\mu-3\mu^2\le E_T/C_T\le\mu/(1-2\mu)\le\mu+4\mu^2$,
+which proves \eqref{eq:small}.
+\refs{\id{floorExtra_rate}, \id{ways_rate}.}
+
+\subsection{An analytic correction for all larger totals}
+For $a\ge B_*$ use the variable $w=x/a$. We show there are real functions
+$L,V$ on $[0,x^{3/4}]$ satisfying
+\begin{align}
+ |L'|&\le k x^{-200},\quad |V|\le x^{-250},\quad |V'|\le x^{-200},
+                       \label{eq:capderiv}\\
+ |\log A_j-g(a)-L(w)|&\le x^{-50},\quad
+ |R_j-r(a)(1+V(w))|\le r(a)x^{-50}/(k+x).\label{eq:caperror}
+\end{align}
+Dependence on the pair and on $\ve$ is understood. All indices beyond
+the last radius are included.
+
+For a subset with total capacity $s$ and size $h$ let
+$b_S=ms+(1-2\ve)h$. In the ordinary inclusion-exclusion expansion
+for the shifted box, where $m=a+\ve x$, divide by $U_n(T)$. For $b_S\le T$ the absolute
+factor is
+\begin{equation}\label{eq:capproduct}
+                 \prod_{i=1}^{n-1}\left(1-\frac{b_S}{T+i}\right).
+\end{equation}
+For the child divide by $U_{n+1}(T-\ve)$, use its own labels, and
+include the extra index $i_*=n$ if $\ve=0$ and $i_*=0$ if $\ve=1$.
+In particular $b_S=T$ contributes zero to the interior child. Larger
+$b_S$ give zero to both. Since $b_S\ge as/2$,
+\[
+ \sum_{i=1}^{n-1}\frac{b_S}{T+i}\ge
+              \frac{(n-1)as}{2(ka+n)}\ge B_*s/10 .
+\]
+Each retained nonempty factor product is at most $p^s$ with $p=x^{-500}$,
+as $B_*/100\ge500\log x$ for $x\ge10^{64}$.
+If $k<x^{10}$ take $L=V=0$. The absolute correction in either normalized
+row is at most $(1+p)^{n+1}-1\le 4xk p\le [x^{100}(k+x)]^{-1}$,
+sufficient for both claims.
+
+Suppose next that $k\ge x^{10}$. Take $R=k/(10^4 x)$ and
+$H=\floor{R/100}$ in \eqref{eq:stock}. Let $w'$ be within $10^{-3}$
+of a real $t\in[0,x^{3/4}]$ and $|\nu|\le R$. For complex $z=(s,h)$,
+$\|z\|<R$, put
+\begin{align}
+ h_i(z)&=\frac{(1+\ve w')s+(1-2\ve)(w'/x)h}{k+(i/x)w'},\nonumber\\
+ f_\nu(z)&=\sum_{i=1}^{n-1}\log(1-h_i(z))
+                  +\nu\log(1-h_{i_*}(z)).\label{eq:capsheet}
+\end{align}
+At $w'=w$ the fractions equal $b_S/(T+i)$. For $s\le H$ we have
+$b_S/T\le(1+x^{3/4}+x^{-1/4})H/k<1/2$ and $T\ge kB_*$, so
+\eqref{eq:capsheet} represents the exact product including the extra
+index when $\nu=1$.
+
+Here are the analytic checks. Uniformly for $0\le i\le n$,
+$|h_i(z)|\le4xR/k\le1/1000$, so principal logarithms apply.
+For either allowed unit step $e$, $h_i(e)$ differs from
+$(1+\ve t)/(k+(i/x)t)$ by at most $1/100$ relatively.
+The numerator has absolute perturbation at most
+$10^{-3}+x^{-1/4}+10^{-3}/x$ and the denominator relative perturbation
+at most $10^{-3}$. Along a unit segment,
+\[
+ \re\frac{h_i(e)}{1-h_i(z)}\ge\frac{1+\ve t}{2(k+(n/x)t)} .
+\]
+Thus in $-\re\partial_e f_\nu$ the sum over $1\le i<n$ contributes
+at least $B_*/10$ since $(n-1)/(2k(1+t))\ge B_*/10$.
+The extra term costs at most $4Rx/k$. Integration gives \eqref{eq:jump}.
+
+Apply Proposition~\ref{prop:amp} to the parent at $\nu=0$ and the child
+at $\nu=1$. Denote their sums by $C,C'$ respectively.
+Take $L=\log C$, $V=C'/C-1$. The bounds $|L|\le k/x^{300}$,
+$|V|\le x^{-250}$ on the complex neighborhood and Cauchy's estimate on
+circles of radius $1/2000$ give \eqref{eq:capderiv}. On the real axis
+the chosen logarithms are real. To recover the full counts,
+the discarded tail of either normalized row is bounded by
+\[
+ \ee^{-H}(1+\ee p)^{n+1}\le \ee^{-3H/4}.
+\]
+This follows by inserting $\exp(s-H)$ and using $32(n+1)p\le M$.
+Dividing by the truncated sum costs at most $\exp(H/4)$.
+In particular the relative errors are at most $k^{-1000}$,
+hence at most $[x^{100}(k+x)]^{-1}$. Taking the logarithm and the
+ratio gives \eqref{eq:caperror}, since each error is below $1/4$
+and $|1+V|\le2$.
+\refs{\id{strip_pair}, \id{Scale.ratio}, \id{Profile.positive}.}
+
+
+\subsection{The change in the marked ratio and the coefficient slopes}
+Define the comparison sequence $T_i^*=r(a_i)$ for $a_i<B_*$ and
+$T_i^*=r(a_i)(1+V(x/a_i))$ otherwise. Then
+\begin{align}
+ |x(T_{i+1}^*-T_i^*)-1|&\le1/100 &&(i\ge0),\label{eq:guide1}\\
+ x|R_i-T_i^*|&\le(1+|i-j|)/100 &&(0\le j<J,\ i\ge0).\label{eq:guide2}
+\end{align}
+For \eqref{eq:guide1} below $B_*$ the error is zero except on crossing,
+where it is at most $(x+B_*+1)x^{-250}$. Above the transition, use
+\eqref{eq:capderiv} to bound the error by
+\[
+ x^{-250}+(x+a)x^{-200}\frac{x}{a(a+1)} .
+\]
+For \eqref{eq:guide2} at small totals, \eqref{eq:small} gives $4a_i^2/x$.
+At larger totals use \eqref{eq:caperror} with $x+a_i\le x+k+|i-j|$.
+Telescoping now gives, for all $0\le j<J$ and $i\ge0$,
+\begin{equation}\label{eq:guidetail}
+    |x(R_i-R_j)-(i-j)|\le |i-j|/10 .
+\end{equation}
+Indeed the zero difference needs no bound, and otherwise the total
+error is at most $(2+2|i-j|)/100$.
+
+Let $b(a)=g(a+1)-g(a)$, $b_j^*=\log(A_{j+1}/A_j)$ and
+$G_*(a)=kx/(a(a+x))=1/\lambda(a)$ for $a>0$.
+The right endpoint of the step is important in
+\begin{equation}\label{eq:step}
+          |b_j^*-b(a_j)|\le10^{-6}(1+G_*(a_j+1)) .
+\end{equation}
+For $a=a_j\le B_*$, \eqref{eq:small} gives $8k(a+1)^2/x$, at most
+$10^{-6}G_*(a+1)$ because $(a+1)^3\le8x^{3/4}$ and $a+1+x\le2x$.
+For $a\ge B_*$ the error is bounded by
+$2x^{-50}+kx^{-199}/(a(a+1))$. Divide the second term by $G_*(a+1)$
+to get $(x+a+1)/(a x^{200})\le3x^{-199}$.
+
+By the factorial product and $\log(1+z)\ge z/(1+z)$ for $z\ge0$,
+\begin{align*}
+ b(a)&=\sum_{s=1}^k\log\frac{ka+s+n-1}{ka+s},\\
+ b(a-1)-b(a)&\ge\sum_{s=1}^k
+ \frac{k(n-1)}{(ka+s)(ka+s-k+n-1)}
+ \ge (1-1/n)\frac{a}{a+1}G_*(a)\qquad(a\ge1).
+\end{align*}
+When $1\le j\le J$, $G_*(a_j)\ge8$. For $a_j\ge100$ the last
+bound exceeds $0.98G_*(a_j)$, and otherwise $G_*(a_j)\ge k/200$.
+Subtracting the two errors from \eqref{eq:step}, and using that $b$
+decreases and $G_*(a_J)\le9$ for the second assertion, gives
+\begin{equation}\label{eq:realsteps}
+ b_{j-1}^*-b_j^*\ge7\quad(1\le j\le J),\qquad
+ b_i^*\le b_J^*+1/8\quad(i\ge J).
+\end{equation}
+
+\hd{Centering the last radius}
+For $a=a_J$, set $A_*=ka$, $B'=A_*+n$.
+Pair the $k$ summands of $b(a-1)$ in reverse order with those of $b(a)$.
+After subtracting $2\log(B'/A_*)$ per pair the difference is
+$\log X_i-\log Y_i$, where for $0\le i<k$,
+\[
+ X_i=\frac{(B'-1-i)(B'+i)}{(B')^2},\qquad
+ Y_i=\frac{(A_*-i)(A_*+1+i)}{A_*^2}.
+\]
+Both numbers are at least $1/2$ as $A_*\ge10^6 k$. The cancellation is
+\[
+ X_i-Y_i=\left(\frac1{A_*}+\frac1{B'}\right)
+ \left(-1+\frac{i(i+1)n}{A_*B'}\right),\qquad
+ |X_i-Y_i|\le\frac{2+2G_*(a)}{A_*}\le\frac{20}{A_*}.
+\]
+Thus the half sum of the logarithmic errors costs at most
+$20k/A_*\le1/50000$. Using \eqref{eq:step} and $A_*/B'=v_*$ gives
+\begin{equation}\label{eq:mid}
+             \abs{(b_{J-1}^*+b_J^*)/2+k\log v_*}\le1/4 .
+\end{equation}
+This calculation allows nonintegral $a_J$ on the reciprocal side.
+\refs{\id{tilted_full}, \id{steps_full}, \id{freeStep_pair_cost},
+\id{seam_center}, \id{both_ends}.}
+
+\subsection{Signs at the end roots}
+Choose $r_0=0$, $r_j=\exp[-(b_{j-1}^*+b_j^*)/2]$ for $1\le j<J$,
+and $r_J=v_*^k$. Equations \eqref{eq:realsteps} and \eqref{eq:mid} give
+$0<r_1<\cdots<r_J<1$.
+At $r_j$ for $j\ge1$ set $W_i=A_i r_j^i$. Each step away from the peak
+at $j$ has ratio at most $\exp(-7/2+1/4+1/8)<1/20$.
+Indeed the right-hand slopes from $j$ on are at most $b_j^*+1/8$ and
+the preceding ones are at least $b_{j-1}^*$. Thus
+$W_i\le20^{-|i-j|}W_j$. This gives sign $(-1)^j$ for $\mathcal A(-r_j)$,
+and $\mathcal A(0)>0$.
+
+For $1\le j\le J$, choose a zero of $\mathcal A$ at $-s$, $r_{j-1}<s<r_j$, and now put
+$W_i=A_i s^i$. Comparing with the outer and inner radii, respectively,
+gives $W_{j+h}\le20^{-h}W_j$, $W_{j-1-h}\le20^{-h}W_{j-1}$ for $h\ge1$,
+where negative indices contribute zero. The second inequality is vacuous
+when $j=1$. Since $\mathcal A(-s)=0$,
+$|W_j-W_{j-1}|\le(W_j+W_{j-1})/19$, so $W_{j-1}/W_j\le10/9$.
+Subtracting $R_{j-1}\mathcal A(-s)$ from $\mathcal B(-s)$ yields
+\[
+ (-1)^j\mathcal B(-s)=W_j(R_j-R_{j-1})+
+      \sum_{i\ne j-1,j}(-1)^{i+j} W_i(R_i-R_{j-1}).
+\]
+By \eqref{eq:guidetail} the displayed main term is at least $0.9W_j/x$.
+The absolute sum of the remaining terms is at most
+\[
+ \frac{2W_j}x\sum_{h\ge1}\bigl[1+h+(10/9)h\bigr]20^{-h}<0.4W_j/x.
+\]
+This proves the required child sign in every such gap, without losing a
+factor of $x$ on the unbounded tail.
+
+\subsection{Joining to the middle}
+We have $D>J_0+J_1$. For $v_0\le u\le1/v_1$, \eqref{eq:bulk} holds
+because $nv_*/(k^2(1-v_*)^2)=\lambda(a_J)\ge1/9$ on each side and
+$v/(1-v)^2$ increases up to $v=1$. At $v_*$ let $\mu=v_* /(1-v_*)=a_J/x$.
+We have $\phi=\phi(v_*)\le\tan\phi\le\mu\theta$ and
+$\phi\ge v_*(\theta+\phi-(\theta+\phi)^3/6)$ by the sine identity.
+It follows that
+\[
+ 0\le (J+\tau)\pi-n\phi
+ \le \frac{n\mu(1+\mu)^3\theta^3}{6}
+ =\frac{\pi^3\lambda(a_J)(1+\mu)^2}{6k}<1/2 ,
+\]
+since $\mu^2\le k/(8x)$. Equation \eqref{eq:reflectphase} converts the
+reciprocal end to the phase $(D-J_1)\pi$ with the same error.
+Lemma~\ref{lem:join} will therefore apply as soon as we establish the
+last case of \eqref{eq:couple}.
+\refs{\id{Large.find_seam}, \id{marked_edge_sign}, \id{Seam.phase},
+\id{joint_sign_list}.}
+

@@ -1,0 +1,122 @@
+\begin{abstract}
+Take positive integer capacities $c_i$ and an integer $2\le k<\sum_i c_i$.
+We compare the level-$k$ Ehrhart numerators before and after splitting
+one capacity $d\ge2$ into $d-1$ and $1$. We prove that the two polynomials have simple
+negative zeros and strictly interlace whenever the original number $n$
+of coordinates is at least $Ck$, for an explicit absolute constant $C$.
+The first zero encountered from the origin belongs to the split slice.
+The proof compares both polynomials at the same points, using counts of
+lifts at the two ends of the negative axis and a signed
+inclusion--exclusion estimate in the middle. ProgramComputer's
+counterexamples at $n=2k-1$ for every $k\ge6$ give the matching lower
+bound in order. Thus the worst-case dimension threshold is $\Theta(k)$.
+The optimal constant remains undetermined. The companion Lean proof
+covers the upper bound.
+\end{abstract}
+
+\section*{Introduction}
+Ferroni and McGinnis~\cite[Conjecture~5.12]{FM} asked whether the
+Ehrhart numerators of prism slices are real-rooted and whether splitting
+off one unit of capacity preserves interlacing. The second assertion
+fails in general~\cite{counter,jiang}. We ask how many coordinates
+suffice to guarantee strict interlacing for \emph{every} choice of
+capacities and every eligible split at a given level.
+
+For positive integral capacities $\cc=(c_1,\ldots,c_n)$ and an integer
+$2\le k<\sum_i c_i$, let
+\[
+ R(k,\cc)=\{z\in\RR^n:0\le z_i\le c_i,\ \textstyle\sum_i z_i=k\},
+ \qquad L_m=\#(mR(k,\cc)\cap\ZZ^n).
+\]
+Mark any coordinate of capacity $d\ge2$ and replace it by $d-1,1$,
+obtaining $\cc'$ and counts $L'_m$. Define the parent and child Ehrhart numerators by
+\[
+ P(t)=(1-t)^n\sum_{m\ge0} L_m t^m,\qquad
+ Q(t)=(1-t)^{n+1}\sum_{m\ge0} L'_m t^m .
+\]
+We measure dimension by the ambient dimension $n$ of the parent.
+Its affine dimension is $n-1$, since $k\cc/(\sum_i c_i)$ satisfies all
+box inequalities strictly. The unit split increases both dimensions by one.
+
+\begin{mainthm}
+Let $C=2^{5\cdot10^{39}}$. Suppose either
+\[
+ n\ge Ck\qquad\text{or}\qquad k\ge10^{16}\ \text{ and }\ n\ge10^{64}k .
+\]
+Both polynomials have only simple, strictly negative roots.
+From zero towards $-\infty$ they alternate strictly, beginning with a root of $Q$.
+Writing $D=n-\ceil{n/k}$, the degrees of $P$ and $Q$ are $D$ and
+$D'=D+\ind_{k\nmid n}$, respectively.
+\end{mainthm}
+Writing $p_j$ and $q_j$ for the zeros of $P$ and $Q$ in decreasing order,
+respectively, we obtain
+\[
+ 0>q_1>p_1>q_2>p_2>\cdots>q_D>p_D,
+ \qquad p_D>q_{D+1}\quad\text{if }k\nmid n .
+\]
+
+\clearpage
+\subsection*{The worst-case threshold}
+Let $N(k)$ be the least positive integer $N$ such that for every $n\ge N$,
+every admissible $\cc$ of length $n$ and every marked coordinate with
+$c_i\ge2$, the two polynomials have simple negative roots alternating
+strictly from zero with the child first. The uniform split theorem
+ensures that $N(k)$ exists.
+
+\begin{cor*}
+For every $k\ge6$ we have $2k\le N(k)\le Ck$. In particular
+$N(k)=\Theta(k)$ as $k\to\infty$.
+\end{cor*}
+\begin{proof}
+ProgramComputer~\cite[Theorem~1]{counter} proves that for every integer
+$a\ge6$ the split $(1^{2a-2},2)\longmapsto(1^{2a})$ at level $a$ fails
+even weak interlacing. Here $1^j$ denotes $j$ unit capacities.
+Taking $a=k$ gives total capacity $2k$ and parent length $2k-1$.
+Consequently every proposed $N\le2k-1$ includes a failing instance.
+The upper bound follows from the uniform split theorem.
+\end{proof}
+The obstruction in~\cite{counter} can be seen in the leading terms.
+Both numerators in that family are monic, of degrees $2k-3$ and $2k-2$.
+For $k\ge7$, put $b=k-1$. The next coefficients satisfy
+\[
+ [t^{2k-4}]P-[t^{2k-3}]Q
+   =1+\binom{2b}{b}\frac{b^2-5b-2}{(b+1)(b+2)}>0 .
+\]
+This reverses the inequality forced by summing interlaced negative
+roots. At $k=6$ the parent has a root below $-850$, whereas the child
+has none there~\cite{counter}.
+
+The corresponding threshold measured by affine dimension is $N(k)-1$.
+The order estimate leaves open the best linear constant and whether
+all splits satisfy the conclusion at $n=2k$.
+
+\subsection*{Previous results}
+Jiang~\cite[Theorems~1.1 and~1.2]{jiang} established weak interlacing
+for $\min(k,\sum_i c_i-k)\le5$ and exhibited the failure at $k=6$
+and $n=11$. The full lower-bound family above is due to
+ProgramComputer~\cite{counter}. Alexandersson~\cite{fixed} reported
+eventual strict interlacing with an unspecified threshold for each
+fixed level. The single-polynomial argument of Agent~6~\cite{single}
+gives a linear sufficient dimension for real-rootedness at large levels.
+We use its roots-of-unity filter and its idea of summing the signed
+correction before taking absolute values. To compare the two sets of
+roots we also need to control how that correction changes under a split.
+Our proof of the upper bound uses no external assertion about zeros.
+
+\subsection*{Proof strategy}
+For each parent root $p_j$ we prove $(-1)^jQ(p_j)>0$.
+Section~\ref{sec:setup} reduces interlacing to these signs.
+At the two ends of the negative axis, the number of lifts of a lattice
+point under a split detects the displacement on the scale $k/n$.
+In the middle we write $t=-u^k$ and $Z=(1-u\exp(\ii\pi/k))^{-1}$.
+Subtracting $\re Z$ times the normalized parent value from the normalized
+child value exposes a sine term proportional to $\im Z$. We retain
+this factor even when it tends to zero.
+
+Section~\ref{sec:central} treats the range where absolute estimates
+suffice. Section~\ref{sec:fixed} gives an effective bound for each fixed
+level. For large levels we control a signed sum in
+Section~\ref{sec:major} and apply it at the ends and in the remaining
+middle interval in Sections~\ref{sec:ends} and~\ref{sec:narrow}.
+Section~\ref{sec:finish} combines the estimates. All logarithms are natural.
+\clearpage

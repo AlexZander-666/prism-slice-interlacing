@@ -1,0 +1,69 @@
+\section{The uniform threshold}\label{sec:finish}
+
+\begin{proof}[Proof of the uniform split theorem]
+For $k\ge10^{16}$ and $n\ge10^{64}k$,
+Section~\ref{sec:ends} supplies the first $J_0$ and last $J_1$ parent
+roots and their child signs. The two boundary phases are within half a
+radian of $J_0\pi$ and $(D-J_1)\pi$. By Proposition~\ref{prop:direct}
+and Section~\ref{sec:narrow}, Lemma~\ref{lem:join} supplies the remaining
+$D-J_0-J_1$ roots and signs. The intervals at both boundaries are open
+with nonzero sample values, so these are $D$ distinct parent roots.
+Lemma~\ref{lem:exhaust} proves the assertion in the large-level range.
+
+For $2\le k\le K=10^{16}$, choose $L=10^6$ in Proposition~\ref{prop:small}.
+Indeed $8K^2\le 2^L$. Now $50LK^2=5\cdot10^{39}$.
+If $C=2^{5\cdot10^{39}}$ and $n\ge Ck$, we have both $n\ge2^{50Lk^2}$
+in the bounded range and $n/k\ge10^{64}$ in the large range.
+This covers every level $k\ge2$.
+\end{proof}
+
+\subsection*{Scope of the formal proof}
+The companion Lean formalization proves the uniform split theorem,
+including both sufficient bounds. Its entry point is
+\texttt{Prism.geometric\_unit\_split} in \texttt{GeometricSplit.lean}, under
+\texttt{formal/Prism} in the repository
+\href{https://github.com/AlexZander-666/prism-slice-interlacing}{\texttt{AlexZander-666/prism-slice-interlacing}}.
+The declaration names throughout the paper locate the corresponding
+arguments. The written proof sometimes uses shorter estimates.
+The external counterexamples in~\cite{counter} and the resulting
+two-sided asymptotic statement lie outside this formalization.
+
+In the coordinate statement a vector $c$ is indexed by
+$\{0,\ldots,n-1\}$ and the mark is an arbitrary index $i$ with $c_i\ge2$.
+The new unit coordinate is placed first, with the decremented value still
+in the list of old coordinates. This permutation preserves every lattice
+count. The real-root multisets are indexed by $1,\ldots,D$ and
+$1,\ldots,D'$ with zero sentinels $p_0=q_0=0$. Their inequalities are
+\[
+   q_{j+1}<p_j\quad(0\le j<D'),\qquad
+   p_{j+1}<q_{j+1}\quad(0\le j<D).
+\]
+Thus the larger degree, when present, occupies both ends. Reversing the
+lists gives the nondecreasing convention. For either degree relation the
+strict signs exclude common roots. The proof gives no optimality claim
+for $C$ and makes no assertion about every pair at $n=2k$.
+
+\refs{\id{linearC_exp}, \id{split_certificate}, \id{linear_uniform},
+\id{lattice_finite}, \id{lattice_size}, \id{unitSplit_coordinates},
+\id{combined_certificate}, \id{uniform_linear_split}, \id{geometric_lattice},
+\id{slice_dimension}, \id{geometric_unit_split}.}
+
+
+\clearpage
+\section*{Author contributions and disclosure}
+Bowen Zuo developed the approach through discussions with GPT and
+coordinated the research. Xiaojuan Luo oversaw the research direction
+and serves as corresponding author. Both authors take responsibility
+for the entire paper.
+
+\hd{AI assistance}
+Bowen Zuo provided the ideas, decisions and methods.
+AI assisted in deriving the bounds on the marked ratios $R_j=B_j/A_j$
+at both ends of the negative axis (Section~\ref{sec:ends}) and the signed
+inclusion--exclusion estimates used in the middle
+(Sections~\ref{sec:major} and~\ref{sec:narrow}). It also assisted with
+the Lean formalization of the upper bound, writing code for exact checks,
+checking the cited results against their sources, and preparing the manuscript.
+
+% 由 Bowen Zuo 提供思路、决策和方法，AI 负责撰写代码等工作。
+\noindent\includegraphics{credit.pdf}

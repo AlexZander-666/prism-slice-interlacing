@@ -1,0 +1,166 @@
+\section{The filter and the direct comparison}\label{sec:central}
+For the rest of this section take $k\ge3$ and $n\ge2k$. Write $N$ for
+the length of whichever row is being treated. We keep the parent value of
+$n$ even when bounding a term of the child.
+
+\subsection{Finite filter and a radial inequality}
+For a labelled subset with $h$ members and total capacity $s<k$, let
+$l=k-s$ and let $z$ run over the $l$ distinct roots of $z^l=-u^k$.
+Put $W=(1-z)^{-1}$. Its contribution to $F$ or $G$ is
+\begin{equation}\label{eq:filter}
+                   \frac{(-1)^h}{l}\sum_{z^l=-u^k} z^h W^N .
+\end{equation}
+Indeed the coefficient before multiplication by $(1-t)^N$ counts
+free compositions of $lm-h$. Multiplication by $(1-t)^N$ changes this
+to $[X^{lm}]X^h(1+\cdots+X^{l-1})^N$ by taking differences with step $l$.
+Averaging the finite polynomial at the $z$'s extracts precisely these
+coefficients with powers of $t$. This proves \eqref{eq:filter} even at
+$u=1$ and on the entire side $u>1$.
+
+Write $d(v,\theta)=1-2v\cos\theta+v^2$. For $l<k$ put
+$r=k/l,\ \delta=1-l/k,\ w=v^r,\ \gamma=\pi/l$. We claim that
+\begin{equation}\label{eq:radial}
+               d(w,\gamma)\ge (1+v\delta/100)d(v,\theta).
+\end{equation}
+To see this, let $b=r-1$ and $\Delta=v-w$.
+The logarithm bounds $1-1/y\le\log y\le y-1$ at $v$ and $v^b$ give
+$wb(1-v)\le\Delta\le b(1-v)$ and hence
+$\Delta\ge v\delta(1-v)$. For $k=3$, $d(v,\theta)=1-v+v^2$ and the other
+square is $1+v^3$ or $(1+v^3)^2$. For $k\ge4$ we have
+$2\cos\theta\ge7/5$ and $d(v,\theta)\le1-2v/5$, which suffices if $l=1$.
+For $l\ge2$ the difference of squares is
+\[
+ \Delta(2\cos\theta-v-w)+2w(\cos\theta-\cos\gamma).
+\]
+The second term is nonnegative. If $v\le2/3$, the first is at least
+$v\delta/45$. If $w\le3v/8$, it is at least $(5v/8)(7/5-11/8)=v/64$.
+Otherwise $w\ge1/4$ and $\Delta\le b/3$. Use
+$\sin((\theta+\gamma)/2)\ge\sin\theta$ and
+$\sin y\ge 5y/6$ on $[0,\pi/4]$ to get
+$\cos\theta-\cos\gamma\ge25 b\theta^2/36$.
+Since $2\cos\theta\ge2-\theta^2$, the difference is at least
+\[
+ v\delta(1-v)^2-b\theta^2/3+(25/72)b\theta^2 .
+\]
+Now $d(v,\theta)\le(1-v)^2+\theta^2$ proves \eqref{eq:radial}.
+
+Set $T_*=nv/k=xv,\ d_*=\exp(-T_*/400)$ and $p=vd_*$.
+For either row and any nonempty retained subset we have
+\begin{equation}\label{eq:discount}
+  |W|\le D_0,\quad |z^h W^N|\le v^h d_*^{\,s}D_0^N
+                                    \le p^h D_0^N .
+\end{equation}
+The angle nearest zero has magnitude $\gamma$.
+Apply $\log(1+y)\ge y/2$ for $0\le y\le1$ in \eqref{eq:radial}.
+On the side $u>1$ reflection gives the extra power $u^{1-r}$ for each
+$W/D_0$, and $rh+N(1-r)\le-h$ because $Ns\ge(k+l)h$.
+This last observation will let us sum by total capacity in
+Section~\ref{sec:narrow}.
+
+\subsection{The marked difference}
+For all rays, including $s=0$, one has
+\[
+ \min(1,u)D_0\le kB,\qquad pD_0\le k d_* B,\qquad |W-A|\le 2kB .
+\]
+Use $k\sin\theta\ge2$, $(1+u)D_0\ge1$ and, for $u<1$,
+$|W-1|+|1-A|\le 2uD_0$. Denote empty-subset contributions by $F_0,G_0$.
+Then, for $H=(1+p)^n$,
+\begin{align}
+ |F-F_0|&\le (H-1)D_0^n,\label{eq:unmarked}\\
+ |(G-AF)-(G_0-AF_0)|&\le [2k(H-1)+3k d_*H]BD_0^n .\label{eq:marked}
+\end{align}
+In fact the terms of the two rows using only unchanged coordinates pair
+as $z^h W^n(W-A)$. For every other term, first specify a marked coordinate.
+There is one choice in the parent and at most two in the child. The
+remaining at most $n$ coordinates cost $H$, and the specified one costs
+$pD_0$ with the factor $|A|\le D_0$ included for the parent.
+This bound is uniform over repeated and arbitrarily large capacities.
+
+Whenever
+\begin{equation}\label{eq:price}
+ T_*\ge1,\qquad 100 k^3 T_* \ee^{-T_*/400}\le1 ,
+\end{equation}
+we have $np=kT_*d_*\le1/2$, $H\le1+2np\le2$, and
+$8k[2k(H-1)+3kd_*H]\le32k^3T_*d_*+48k^2 d_*\le1$.
+Thus the two bounds in \eqref{eq:unmarked}--\eqref{eq:marked} are at most
+$D_0^n/(8k)$ and $BD_0^n/(8k)$.
+
+\subsection{The empty subset}
+The nearest conjugate rays give the exact terms
+$2D_0^n\cos(n\phi)/k$ and $-2BD_0^n\sin(n\phi)/k$ in $F_0$ and
+$G_0-AF_0$. For any other angle $\alpha$,
+$\cos\theta-\cos\alpha\ge4\cos\theta\sin^2\theta\ge8/k^2$.
+Since $d(v,\theta)\le1$, the squared denominator ratio is at least
+$1+4v/k^2$ and $(|W|/D_0)^n\le\exp(-T_*/k)$.
+If $8k^2\exp(-T_*/k)\le1$, the errors left by the other rays are at most
+$D_0^n/(4k)$ and $BD_0^n/(4k)$ by $|W-A|\le2kB$.
+Together with \eqref{eq:price} this proves \eqref{eq:couple}, with both
+errors at most $3/16$. In particular the conditions hold if
+$T_*\ge Lk$, $L\ge10^6$ and $2^L\ge8k^2$. To see \eqref{eq:price}, use
+$\exp(T_*/400)\ge (T_*/400)^5/120$.
+
+The next estimate replaces the last exponential comparison when $k$ is large.
+We will use the exponential weight also for the corrected rays.
+
+\begin{lem}[Weighted sum over rays]\label{lem:ray}
+Assume $k\ge 10^5$, $n\ge 2k$ and
+\begin{equation}\label{eq:bulk}
+                     k^2(1-v)^2\le 9nv .
+\end{equation}
+For an integer $p_1\ge1$, $\ell=2p_1+1\le k$, write
+$W_\ell=(1-u\ee^{\ii\ell\theta})^{-1}$ and $r_\ell=\ell/10^6$.
+Then
+\[
+ |W_\ell-A|\le \ell B,\qquad
+ \ell\ee^{r_\ell}(|W_\ell|/D_0)^n\le\frac1{10p_1(p_1+1)}.
+\]
+The weighted terms in the second bound sum to at most $1/5$ over both sides.
+\end{lem}
+\begin{proof}
+Write $j=p_1$ and $r=r_\ell$. The first inequality follows by comparing
+$W_\ell$ to $Z$ and using
+$|\ee^{2\ii j\theta}-1|\le j|\ee^{2\ii\theta}-1|$. For the second, set
+\[
+ (D_0/|W_\ell|)^2=1+a,\quad
+ a=\frac{4v\sin(j\theta)\sin((j+1)\theta)}{d(v,\theta)} .
+\]
+We have $k^2d(v,\theta)\le9.01nv$.
+If $j<10$, use $\sin(i\theta)\ge3.12i/k$ for $1\le i\le10$
+to get $na\ge4.3j(j+1)$. Otherwise both sines are at least $2j/k$,
+so $na\ge1.7j^2$. In the two cases take $b=4.25j(j+1)$ and $b=1.6j^2$,
+respectively. Since $1000r\le\min(n,j^2)$,
+\[
+ \ee^{2r/n}(1+b/n)\le(1+4r/n)(1+b/n)\le1+a
+\]
+by $b+(j^2+b)/250\le na$.
+In the first case, $y=j(j+1)\ge2$ and $200\floor{n/200}\ge0.99n$.
+Bernoulli's inequality gives
+\[
+ (1+b/n)^{n/2}\ge(1+0.021y)^{100}\ge15 y^2\ge10\ell y .
+\]
+For the middle inequality use $1.042^{100}\ge60$ and
+$(1+21(y-2)/1042)^{50}\ge y/2$.
+In the second case use $8\floor{n/8}\ge0.99n$ to obtain the lower bound
+$(1+0.19j^2)^4\ge60j^3\ge10\ell j(j+1)$.
+Summation telescopes, with at most two rays per $j$.
+The real ray at angle $\pi$, when present, occurs once.
+\end{proof}
+
+
+\begin{prop}[Direct regime]\label{prop:direct}
+Suppose $k\ge10^{16}$, $x\ge10^{64}$ and \eqref{eq:bulk}.
+If $v\le1/2$ or $x\ge10^8\log k$, then \eqref{eq:couple} holds with
+both errors below $1/4$.
+\end{prop}
+\begin{proof}
+In the first case $T_*\ge k/36\ge10^{13}$. Now
+$(T_*/400)^6/720\ge100k^3 T_*$ implies \eqref{eq:price}.
+In the second case with $v>1/2$, $2T_*\ge x$,
+so each of $k^3$ and $100T_*$ is at most $\exp(T_*/800)$.
+Thus \eqref{eq:price} holds in either case. For the empty subset apply
+Lemma~\ref{lem:ray}, and for the rest use \eqref{eq:unmarked} and
+\eqref{eq:marked}. The normalized error is at most $(1/5+1/8)/2$.
+\end{proof}
+\refs{\id{sieve_sum}, \id{row_trace}, \id{pair_error}, \id{folded_majorant},
+\id{joint_free}, \id{joint_direct}.}
+

@@ -1,0 +1,169 @@
+\section{An effective bound at every fixed level}\label{sec:fixed}
+
+\begin{prop}\label{prop:small}
+For any $k\ge2$ and integer $L\ge10^6$ with $8k^2\le2^L$, the asserted
+strict interlacing holds for every $n\ge 2^{50Lk^2}$.
+\end{prop}
+We give the endpoint argument first. It will allow a large but finite
+number of levels to be covered without invoking a qualitative result
+whose threshold is unknown.
+
+\subsection{A cyclic family with quantitative separation}
+For $0\le r<k$ let
+\[
+ H_r(y)=\sum_{j\ge0}(-1)^j\frac{y^{kj+r}}{(kj+r)!},
+ \qquad H_{m+k}=-H_m\quad(m\in\ZZ).
+\]
+Thus $H'_m=H_{m-1}$. In $\RR[X]/(X^k+1)$ these are the coefficients
+of $\exp(yX)$. Set $b=1/8$, $\eta=b\sin\theta$, $\zeta=(8k)^{-k}$.
+For $y\ge b$ and $m\in\ZZ$, let $a_l=H_{m-l}(y-b)$ and $w_l=H_l(b)$,
+$0\le l<k$. Multiplication in the quotient and evaluation at
+$\exp(\ii\theta)$ give
+\begin{align}
+ H_m(y)&=\sum_l w_l a_l,& H'_m(y)&=\sum_l H_{l-1}(b)a_l,\label{eq:cycle}\\
+ S&=\sum_l\ee^{\ii(\eta-l\theta)}a_l
+   =\ee^{(y-b)\cos\theta}\ee^{\ii(y\sin\theta-m\theta)} .\label{eq:projection}
+\end{align}
+In particular $\sum|a_l|\ge1$.
+
+There are $\sigma\in\{-1,1\}$ and $1\le q\le k$ with
+$\sigma a_l\ge0$ for $l<q$, $\sigma a_l\le0$ for $l\ge q$.
+To prove this, approximate $\exp((y-b)X)$ by $(1+sX)^N$ with
+$s=(y-b)/N$. The coefficient sequence extended by $u_{i+k}=-u_i$
+initially has a block of $k$ nonnegative entries. Multiplication replaces
+$u_i$ by $u_i+s u_{i-1}$. In a block from $i$ to $i+k-1$, the last $k-1$
+entries stay nonnegative and the new entries at $i$ and $i+k$ are opposite.
+Some such block therefore persists. There are only $2k$ starting positions
+modulo the period and the conditions are closed. The coefficientwise
+limit follows by domination by $(y-b)^j/j!$ before reduction. Reading any
+$k$ consecutive entries backwards crosses at most one sign boundary.
+The case of a common sign allows $q=k$.
+
+Define
+\[
+ d_l=H_{l-1}(b)/w_l,\qquad z_l=\sin(\eta-l\theta)/w_l .
+\]
+The alternating series gives
+\[
+ \zeta\le \left(1-\frac{1}{64(l+1)(l+2)}\right)\frac{b^l}{l!}
+ \le w_l\le\frac{b^l}{l!}.
+\]
+Here the first omitted term relative to the leading one is bounded by
+$b^2/((l+1)(l+2))$. Thus $-1<d_0<0$ and
+$|d_l-8l|<1/4$ for $l\ge1$, so $d_l$ increases by at least one per step.
+Also $0<z_0<1/k$ and $z_1\le-14/k$, since
+$\sin(\theta-\eta)\ge(7/8)\sin\theta\ge 7/(4k)$.
+For $1\le l\le k-2$, $(l+1)\theta-\eta\in[\theta,\pi-\theta]$ and
+\[
+ \sin(l\theta-\eta)\le \sin((l+1)\theta-\eta)+\sin\theta
+                       \le2\sin((l+1)\theta-\eta).
+\]
+Using $w_l/w_{l+1}=d_{l+1}$ gives $|z_{l+1}|\ge2|z_l|$.
+Thus $z_l$ decreases by at least $1/k$.
+
+For $q<k$ take $d_*,z_*$ midway across the change, between entries
+$q-1$ and $q$ of the corresponding sequences. For $q=k$ take
+$d_*=d_{k-1}+1,\ z_*=z_{k-1}-1$. We have
+$z_*<0$ and $|z_*|,|d_*|\le2/\zeta$. Subtracting multiples of
+\eqref{eq:cycle} and using the signs term by term gives
+\begin{equation}\label{eq:twoorders}
+ \sigma(H'_m-d_*H_m)\le-\zeta/2,\qquad
+ \sigma(\im S-z_*H_m)\ge\zeta/(2k).
+\end{equation}
+Indeed the lower bound on $\sum w_l|a_l|$ is $\zeta$.
+When $|H_m|\le\zeta^3$, these imply
+$\sigma H'_m<-\zeta/4$ and $\sigma\im S>\zeta/(4k)$.
+
+Take $y_j=(j\pi+r\theta)/\sin\theta$, replacing $y_0=0$ by $b$ if $r=0$.
+Use $m=kj+r$. At an unchanged $y_j$, $S$ is positive real. Put
+$\alpha=(q-1/2)\theta-\eta\in(0,\pi)$. Then
+\[
+ \sigma S\sin\alpha=\sum_l\sigma a_l\sin((q-1/2-l)\theta)>0 .
+\]
+Hence $\sigma=1$, and \eqref{eq:twoorders} implies the first of
+\begin{align}
+ (-1)^jH_r(y_j)&\ge\zeta^2/(4k),\label{eq:cyclepoint}\\
+ (-1)^jH'_r(y)&<-\zeta/4
+     &&(y_j<y<y_{j+1},\ |H_r(y)|\le\zeta^3).\label{eq:cyclegap}
+\end{align}
+The replacement endpoint uses $H_0(b)\ge1-b^k/k!$.
+For \eqref{eq:cyclegap}, the imaginary part of $S$ is positive in the gap,
+so the small-value implication forces $\sigma=1$.
+\refs{\id{Switch.weighted}, \id{RatioOrder.separate}, \id{negD_order},
+\id{Signs.sample}, \id{Signs.interior}.}
+
+\subsection{Uniform transfer to the actual counts}
+At either end use $r=k\tau$, so $T=kj+r$ in the notation of
+Section~\ref{sec:setup}. Put $M_j=n(B_j-(1-\ve)A_j)$ and
+$U_T=\binom{n+T-1}{T}$. For $n\ge3k$,
+\begin{equation}\label{eq:sandwich}
+ \binom nT\le A_j\le U_T,\qquad T\binom nT\le M_j\le T U_T .
+\end{equation}
+For $T=0$ this is exact. For $T>0$, zero and one are allowed in each
+shifted coordinate. The extra weight in \eqref{eq:weight} equals one at
+$y=1$ because $d\ge2$. This gives the lower bound
+$n\binom{n-1}{T-1}$ for $M_j$. The weight is at most $y$ and the sum of
+a specified coordinate over free compositions is $TU_T/n$ by symmetry.
+This proves the bounds even for $T>n$.
+
+For $0\le y\le Y$, $q=y/n$ and $2q\le1/2$, compare
+\[
+ X=\sum_j(-1)^j A_j q^{kj+r},\qquad V=\sum_j(-1)^j M_j q^{kj+r}
+\]
+with $H_r(y)$ and $yH'_r(y)$. Since
+$\binom nT\le n^T/T!\le U_T$ and $\max(1,T)\le2^T$, both errors are at most
+\begin{align*}
+ \sum_{T\ge0}\left(U_T-\binom nT\right)(2q)^T
+  &=(1-2q)^{-n}\big[1-(1-4q^2)^n\big]\\
+  &\le4\ee^{4Y}Y^2/n .
+\end{align*}
+Choose $J=Lk,\ Y=4Lk^2$. Then $Jk\le y_J\le2k(J+1)\le Y$ at both ends.
+The elementary bounds $\ee<4$ and $m\le2^m$ for integer $m\ge0$ give
+\[
+ 400\ee^{4Y}Y^2(8k)^{3k}\le2^{10+10Y+24k^2}
+                     \le2^{50Lk^2}\le n .
+\]
+In particular $n\ge\max(8Y^2,4Y,100,3k,4J+2)$ and both errors are
+at most $\zeta^3/100$. By \eqref{eq:cyclepoint}, $X$ changes sign in each
+of the first $J$ gaps. In the gap $(y_j,y_{j+1})$, indexed by $0\le j<J$, at any zero of $X$, \eqref{eq:cyclegap}
+implies $(-1)^j V<0$ since $y\ge1/8$.
+Now $X=q^r\mathcal A(-q^k)$ and
+$V=n q^r(\mathcal B-(1-\ve)\mathcal A)(-q^k)$.
+At such a zero $(-1)^{j+1}\mathcal B(-q^k)>0$, exactly the sign for local root number $j+1$ at either end. The degree count below also excludes further roots in the untested
+gap nearest either extreme.
+\refs{\id{fixed_approx}, \id{actual_at_zero}, \id{explicit_fit}.}
+
+
+\subsection{Level two and the end of the fixed-level proof}
+When $k=2$ let $a$ count unit bounds and let $a+h$ be the new count,
+$h\in\{1,2\}$. Taking the even part of $(1+z)^n$ and subtracting the
+unit violations gives $P(t)=\sum_j\binom n{2j}t^j-at$, and similarly
+for $Q$. With $R=\sqrt{1+u^2}$ we have $Z=(1+\ii u)/R^2$ and $\phi=\arctan u$.
+In \eqref{eq:couple} with $M=R^{-n}$, $\alpha=A$, $\beta=B$, the
+two expressions before taking absolute values are $a u^2/R^n$ and
+$h u/R^n$. For $n\ge100$ let $z=nu^2$ and $m=\floor{n/2}$.
+Expansion through order three gives
+\[
+ R^n\ge(1+u^2)^m\ge1+0.49z+0.115z^2+0.016z^3>5z/4 .
+\]
+For the strict inequality use $z^3\ge12z-16$ and the negative
+discriminant of $0.115z^2-0.568z+0.744$. Also $R^n\ge1+49u^2>8u$.
+These prove both error bounds.
+
+\begin{proof}[Completion of Proposition~\ref{prop:small}]
+Use the endpoint radii $u=y_J/n$ on the ordinary side and $u=n/y_J$ on
+the reciprocal side, with their own residues. Throughout the interval
+$T_*\ge Lk$. For $k\ge3$, Section~\ref{sec:central} gives \eqref{eq:couple}
+by the fixed-level estimate for the empty subset. Level two was just proved.
+For $0<v<1$ one has $0<\phi(v)<\pi/2$ and $\phi(v)\le2\sin\phi(v)\le2v$.
+Consequently
+\[
+ |\phi(v)-v\sin\theta|\le\phi(v)^3/6+v\phi(v)\le4v^2.
+\]
+By \eqref{eq:reflectphase} the phases at the two boundaries differ from
+$J\pi,(D-J)\pi$ by at most $4Y^2/n\le1/2$. Since $D>2J$,
+Lemma~\ref{lem:join} gives the other $D-2J$ roots and signs.
+Lemma~\ref{lem:exhaust} finishes.
+\end{proof}
+\refs{\id{level_two_coupling}, \id{explicit_sign_list}, \id{explicit_fixed}.}
+
