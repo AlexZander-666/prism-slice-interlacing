@@ -6,8 +6,8 @@ namespace Prism
 /-- Uniform split theorem with both explicit thresholds. -/
 def UniformPrismStatement : Prop :=
   ∀ (k n : ℕ) (c : Fin n → ℕ) (i : Fin n)
-    (hk : 2 ≤ k) (hp : ∀ j, 0 < c j) (hs : k < ∑ j, c j) (hi : 2 ≤ c i)
-    (hn : 2^(5*10^39)*k ≤ n ∨ (10^16 ≤ k ∧ 10^64*k ≤ n)),
+    (_hk : 2 ≤ k) (_hp : ∀ j, 0 < c j) (_hs : k < ∑ j, c j) (_hi : 2 ≤ c i)
+    (_hn : 2^(5*10^39)*k ≤ n ∨ (10^16 ≤ k ∧ 10^64*k ≤ n)),
     Module.finrank ℝ (affineSpan ℝ (prismSlice k c)).direction + 1 = n ∧
     Module.finrank ℝ (affineSpan ℝ (prismSlice k (unitSplit c i))).direction + 1 = n+1 ∧
     (∀ m, (dilatedFibre k m c).Finite ∧ (dilatedFibre k m (unitSplit c i)).Finite) ∧
